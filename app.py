@@ -47,6 +47,16 @@ CATEGORY_ICONS = {
 OTP_TTL_SECONDS = 120  # 2 minutes
 
 
+def _default_gemini_key() -> str:
+    env_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if env_key:
+        return env_key
+    try:
+        return str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+    except Exception:
+        return ""
+
+
 def _init_session_state() -> None:
     defaults: dict[str, Any] = {
         "dark_mode": True,
@@ -54,7 +64,7 @@ def _init_session_state() -> None:
         "otp_code": None,
         "otp_expires_at": None,
         "otp_pending_user": None,
-        "gemini_api_key": os.environ.get("GEMINI_API_KEY", ""),
+        "gemini_api_key": _default_gemini_key(),
         "last_submission_result": None,
         "report_form_version": 0,
         "auth_prefill_name": "",

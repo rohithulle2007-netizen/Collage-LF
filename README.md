@@ -19,6 +19,23 @@ A modern, mobile-friendly Campus Lost & Found web application built with **Pytho
 - `theme.py` — Custom dual-theme CSS design system
 - `requirements.txt` — Python dependencies
 
+## Deploy on Streamlit Community Cloud
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=rohithulle2007-netizen/Collage-LF&branch=main&mainModule=app.py)
+
+1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub (`rohithulle2007-netizen`).
+2. Click **Create app** (or use the badge above):
+   - **Repository:** `rohithulle2007-netizen/Collage-LF`
+   - **Branch:** `main`
+   - **Main file path:** `app.py`
+3. *(Optional)* Open **Advanced settings → Secrets** and add:
+   ```toml
+   GEMINI_API_KEY = "your-gemini-api-key"
+   ```
+4. Click **Deploy**!
+
+> **Note:** Streamlit Community Cloud uses ephemeral local storage, so `campusfind.db` resets when the app container restarts or redeploys — use the sidebar **Load Demo Data** button anytime for quick demos.
+
 ## Run Locally
 
 ```bash
