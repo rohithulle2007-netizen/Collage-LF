@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.venv/
+venv/
+.venv/
+
+# Local SQLite database (contains demo/user mobile numbers)
+campusfind.db
+campusfind.db-wal
+campusfind.db-shm
+*.db
+
+# Secrets & environment
+.env
+.streamlit/secrets.toml
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
