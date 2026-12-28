@@ -165,12 +165,18 @@ footer {{ visibility: hidden !important; display: none !important; }}
 header[data-testid="stHeader"] {{
     background: transparent !important;
     border-bottom: none !important;
+    pointer-events: none !important;
 }}
 header[data-testid="stHeader"] button {{
     color: var(--cf-text) !important;
+    pointer-events: auto !important;
 }}
 
 /* App background with soft ambient mesh glow */
+html, body {{
+    color-scheme: {'dark' if dark_mode else 'light'};
+    background-color: var(--cf-bg) !important;
+}}
 .stApp,
 [data-testid="stAppViewContainer"] {{
     background-color: var(--cf-bg) !important;
@@ -184,9 +190,63 @@ header[data-testid="stHeader"] button {{
 }}
 
 .block-container {{
-    padding-top: 1.9rem !important;
+    padding-top: 2.9rem !important;
     padding-bottom: 3.4rem !important;
     max-width: 1240px !important;
+}}
+
+/* Top-right theme switcher bar */
+.cf-topbar-brand {{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--cf-font-display);
+    padding: 4px 0;
+}}
+.cf-topbar-dot {{
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: {p['accent_grad']};
+    display: inline-block;
+}}
+.cf-topbar-title {{
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: var(--cf-text);
+    letter-spacing: -0.02em;
+}}
+.cf-topbar-mode {{
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--cf-muted);
+}}
+.st-key-theme_switch_top {{
+    position: relative;
+    z-index: 999999 !important;
+}}
+.st-key-theme_switch_top button {{
+    background-color: {p['nav_track']} !important;
+    border: 1px solid {p['nav_border']} !important;
+    border-radius: 999px !important;
+    color: {p['nav_active_text'] if dark_mode else '#162122'} !important;
+    font-family: var(--cf-font-display) !important;
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    padding: 6px 14px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+}}
+.st-key-theme_switch_top button p,
+.st-key-theme_switch_top button span {{
+    color: {p['nav_active_text'] if dark_mode else '#162122'} !important;
+}}
+.st-key-theme_switch_top button:hover {{
+    background-color: {p['nav_active']} !important;
+    border-color: {p['nav_active_border']} !important;
+}}
+.st-key-theme_switch_top button:hover p,
+.st-key-theme_switch_top button:hover span {{
+    color: #FFFFFF !important;
 }}
 
 /* Typography defaults (scoped so buttons, badges, and alerts retain exact contrast) */
@@ -295,6 +355,7 @@ hr {{
 /* Primary Gradient Buttons */
 button[kind="primary"],
 [data-testid="baseButton-primary"],
+[data-testid="stBaseButton-primary"],
 [data-testid="stFormSubmitButton"] button {{
     background: {p['accent_grad']} !important;
     color: {p['accent_text']} !important;
@@ -324,7 +385,8 @@ button[kind="primary"]:hover,
 
 /* Secondary Buttons */
 button[kind="secondary"],
-[data-testid="baseButton-secondary"] {{
+[data-testid="baseButton-secondary"],
+[data-testid="stBaseButton-secondary"] {{
     background-color: var(--cf-surface) !important;
     color: var(--cf-text) !important;
     border: 1px solid var(--cf-border) !important;
@@ -334,7 +396,9 @@ button[kind="secondary"],
     transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease !important;
 }}
 button[kind="secondary"] p,
-button[kind="secondary"] span {{
+button[kind="secondary"] span,
+[data-testid="stBaseButton-secondary"] p,
+[data-testid="stBaseButton-secondary"] span {{
     color: var(--cf-text) !important;
 }}
 button[kind="secondary"]:hover {{

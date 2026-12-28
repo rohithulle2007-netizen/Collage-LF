@@ -165,6 +165,33 @@ def _send_sms_otp_hook(mobile: str, otp: str) -> None:
 # ---------------------------------------------------------------------------
 
 
+def _toggle_theme() -> None:
+    st.session_state.dark_mode = not st.session_state.dark_mode
+
+
+def _render_top_theme_bar() -> None:
+    """Always-visible top-right Light/Dark switcher (works even with sidebar collapsed)."""
+    left_col, right_col = st.columns([5.2, 1.3], vertical_alignment="center")
+    with left_col:
+        mode_name = "Deep Pine & Sage" if st.session_state.dark_mode else "Warm Linen & Teal"
+        _html(
+            f'<div class="cf-topbar-brand">'
+            f'<span class="cf-topbar-dot"></span>'
+            f'<span class="cf-topbar-title">CampusFind</span>'
+            f'<span class="cf-topbar-mode">· {mode_name}</span>'
+            f'</div>'
+        )
+    with right_col:
+        btn_label = "☀️ Light Mode" if st.session_state.dark_mode else "🌙 Dark Mode"
+        st.button(
+            btn_label,
+            key="theme_switch_top",
+            on_click=_toggle_theme,
+            use_container_width=True,
+            help="Switch between Dark and Light mode.",
+        )
+
+
 def _render_sidebar() -> None:
     with st.sidebar:
         _html(
@@ -180,14 +207,15 @@ def _render_sidebar() -> None:
         )
         st.divider()
 
-        # Dual Theme Toggle (Deep Pine & Sage / Warm Linen & Teal)
+        # Dual Theme indicator (quick switch lives in top-right corner)
         mode_name = "Deep Pine & Sage (Dark)" if st.session_state.dark_mode else "Warm Linen & Teal (Light)"
-        st.toggle(
-            "Dark Mode",
-            key="dark_mode",
-            help="Toggle between Deep Pine & Sage (Dark) and Warm Linen & Teal (Light).",
-        )
         st.caption(f"Theme · **{mode_name}**")
+        st.button(
+            "☀️ Switch to Light Mode" if st.session_state.dark_mode else "🌙 Switch to Dark Mode",
+            key="theme_switch_sidebar",
+            on_click=_toggle_theme,
+            use_container_width=True,
+        )
 
         st.divider()
 
@@ -1334,11 +1362,14 @@ def _render_claims_and_posts_tab(current_user: dict[str, Any]) -> None:
 def main() -> None:
     _init_session_state()
 
-    # Sidebar renders first so dark_mode toggle applies immediately
+    # Render sidebar (theme callbacks run before rerun so CSS updates immediately)
     _render_sidebar()
 
     # Inject Deep Pine & Sage / Warm Linen & Teal CSS
     st.markdown(theme.generate_css(st.session_state.dark_mode), unsafe_allow_html=True)
+
+    # Always-visible top-right Light / Dark toggle bar
+    _render_top_theme_bar()
 
     # Auth Gate
     if not st.session_state.user:
